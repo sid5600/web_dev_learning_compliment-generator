@@ -11,17 +11,22 @@
     </head>
     <main>
         <p>This is a simple compliment generator that pulls a random compliment from a list of pre-defined compliments.</p>
-        <p id="compliment"></p>
         <button>Generate Compliment</button>
-        <select>
-            <options>All</options>
-            <options>Funny</options>
-            <options>Motivational</options>
-            <options>silly</options>
+        <label for="category">Type:</label>
+        <select id="category" name="Type">
+            <option value="all">All</option>
+            <option value="funny">Funny</option>
+            <option value="motivational">Motivational</option>
+            <option value="silly">Silly</option>
         </select>
+        <section>
+            <h2>Todays Motivation</h2>
+            <p id="compliment">quote</p>
+        </section>
+        <button>share</button>
     </main>
     <footer>
-        <p>Compliment Generator. All rights reserved.</p>
+        <p>&copy;2026Compliment Generator. All rights reserved.</p>
     </footer>
 </body> 
 </html>
