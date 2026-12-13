@@ -97,3 +97,52 @@ shareButton.addEventListener("click", async function() {
         alert("Compliment copied to clipboard!");
     }
 });
+const dailyComplimentDisplay = document.getElementById("daily-compliment");
+
+const today = new Date().toDateString();
+
+let savedDate = localStorage.getItem("complimentDate");
+let savedCompliment = localStorage.getItem("dailyCompliment");
+
+if (savedDate !== today || !savedCompliment) {
+    const randomIndex = Math.floor(Math.random() * compliments.length);
+    savedCompliment = compliments[randomIndex].text;
+
+    localStorage.setItem("complimentDate", today);
+    localStorage.setItem("dailyCompliment", savedCompliment);
+}
+
+dailyComplimentDisplay.textContent = savedCompliment;
+
+const submitButton = document.getElementById("submit-compliment");
+
+submitButton.addEventListener("click", function() {
+    const userCompliment = document.getElementById("user-compliment").value.trim();
+    const userCategory = document.getElementById("user-category").value;
+
+    if (userCompliment === "") {
+        alert("Please enter a compliment!");
+        return;
+    }
+
+    const newCompliment = {
+        text: userCompliment,
+        category: userCategory
+    };
+
+    compliments.push(newCompliment);
+
+    let userCompliments = JSON.parse(localStorage.getItem("userCompliments")) || [];
+
+    userCompliments.push(newCompliment);
+
+    localStorage.setItem("userCompliments", JSON.stringify(userCompliments));
+
+    document.getElementById("user-compliment").value = "";
+
+    alert("Your compliment has been added!");
+});
+
+const savedUserCompliments = JSON.parse(localStorage.getItem("userCompliments")) || [];
+
+compliments.push(...savedUserCompliments);
