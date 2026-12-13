@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!dOCTYPE html>
 <html lang="en">
 <header>
     <meta charset="UTF-8">
@@ -11,7 +11,7 @@
     </head>
     <main>
         <p>This is a simple compliment generator that pulls a random compliment from a list of pre-defined compliments.</p>
-        <button>Generate Compliment</button>
+        <button id="generate-btn">Generate Compliment</button>
         <label for="category">Type:</label>
         <select id="category" name="Type">
             <option value="all">All</option>
@@ -21,12 +21,13 @@
         </select>
         <section>
             <h2>Todays Motivation</h2>
-            <p id="compliment">quote</p>
+            <p id="compliment">click on generate compliment to get a random quote</p>
         </section>
-        <button>share</button>
+        <button id="share-btn">Share</button>
     </main>
     <footer>
         <p>&copy;2026Compliment Generator. All rights reserved.</p>
     </footer>
+    <script src="script.js"></script>
 </body> 
 </html>
